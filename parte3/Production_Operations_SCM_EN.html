@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.12.1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Production operations and SCM — AstraZeneca</title>
+  <style>
+
+html {
+color: #1a1a1a;
+color: light-dark(#1a1a1a, #fdfdfd);
+background-color: #fdfdfd;
+background-color: light-dark(#fdfdfd, #1a1a1a);
+color-scheme: light dark;
+}
+body {
+margin: 0 auto;
+max-width: 52em;
+padding-left: 50px;
+padding-right: 50px;
+padding-top: 50px;
+padding-bottom: 50px;
+hyphens: auto;
+overflow-wrap: break-word;
+text-rendering: optimizeLegibility;
+font-kerning: normal;
+}
+@media (max-width: 600px) {
+body {
+font-size: 0.9em;
+padding: 12px;
+}
+h1 {
+font-size: 1.8em;
+}
+}
+@media print {
+html {
+color-scheme: light only;
+}
+html, body, pre, code {
+background-color: transparent;
+}
+body, a, a:visited, blockquote {
+color: black;
+}
+pre, code {
+padding: 0;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+}
+p {
+margin: 1em 0;
+}
+a, a:visited {
+color: inherit;
+}
+img {
+max-width: 100%;
+}
+svg {
+height: auto;
+max-width: 100%;
+}
+h1, h2, h3, h4, h5, h6 {
+margin-top: 1.4em;
+}
+h5, h6 {
+font-size: 1em;
+font-style: italic;
+}
+h6 {
+font-weight: normal;
+}
+ol, ul {
+padding-left: 1.7em;
+margin-top: 1em;
+}
+li > ol, li > ul {
+margin-top: 0;
+}
+blockquote {
+margin: 1em 0 1em 1.7em;
+padding-left: 1em;
+border-left: 2px solid;
+border-color: #e6e6e6;
+border-color: light-dark(#e6e6e6, #4c4c4c);
+color: #606060;
+color: light-dark(#606060, #b6b6b6);
+}
+code {
+white-space: pre-wrap;
+font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+font-size: 85%;
+margin: 0;
+hyphens: manual;
+}
+pre {
+margin: 1em 0;
+overflow: auto;
+}
+pre code {
+padding: 0;
+overflow: visible;
+overflow-wrap: normal;
+}
+.sourceCode {
+background-color: transparent;
+overflow: visible;
+}
+hr {
+border: none;
+border-top: 1px solid currentColor;
+height: 1px;
+margin: 1em 0;
+}
+table {
+margin: 1em 0;
+border-collapse: collapse;
+width: 100%;
+overflow-x: auto;
+display: block;
+font-variant-numeric: lining-nums tabular-nums;
+}
+table caption {
+margin-bottom: 0.75em;
+}
+tbody {
+margin-top: 0.5em;
+border-top: 1px solid currentColor;
+border-bottom: 1px solid currentColor;
+}
+th {
+border-top: 1px solid currentColor;
+padding: 0.25em 0.5em 0.25em 0.5em;
+}
+td {
+padding: 0.125em 0.5em 0.25em 0.5em;
+}
+header {
+margin-bottom: 4em;
+text-align: center;
+}
+#TOC li {
+list-style: none;
+}
+#TOC ul {
+padding-left: 1.3em;
+}
+#TOC > ul {
+padding-left: 0;
+}
+#TOC a:not(:hover) {
+text-decoration: none;
+}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Production operations and SCM — AstraZeneca</h1>
+</header>
+<h1 id="production-operations-and-scm-daniel-cardoso">Production
+operations and SCM </h1>
+<p>Text for the 3rd submission. Citations follow the report convention:
+<code>{AR|p. X}</code> = Annual Report 2025, printed page (becomes
+<code>\cite[p.~X]{AR}</code>); <code>{OPS|p. N}</code> = course notes
+<em>Gestão de operações de produção e SCM: bens e serviços</em> (key
+<code>OPS</code> to be added to <code>refs.bib</code>). The other new keys
+(<code>EMA</code>, <code>COPPELL</code>, <code>WEF</code>, etc.) are listed in
+the notes at the end.</p>
+<hr />
+<h2 id="type-of-production-operations">Type of production operations</h2>
+<p>Production is the process that transforms the factors of production (the resources that are transformed, those that transform them and the information that defines what to produce) into goods and/or services {OPS|p. 2}. The course material distinguishes goods, which are tangible, can be stored and are produced before they are consumed, from services, which are intangible, cannot be stored and are consumed when they are provided {OPS|p. 3}.</p>
+<p><strong>Goods.</strong> AstraZeneca is above all a producer of goods. Its medicines are made as tablets and capsules, parenteral and inhalation products, and biologics {AR|p. 33}, and in 2025 Product Sales were $55,573m of a Total Revenue of $58,739m {RESULTS|p. 1}, about 95%. Medicines are non-durable goods in the sense of the course material: they are consumed by the patient {OPS|p. 3}.</p>
+<p><strong>Services.</strong> In November 2023, the Group launched Evinova, a separate health-tech business that offers digital solutions to clinical trial sponsors, contract research organisations (CROs), trial site teams and patients {EVINOVA}. These solutions had already been used in AstraZeneca-sponsored trials in more than 40 countries before being offered to the rest of the sector {EVINOVA}. This is the pattern described in the course material, in which organisations add services to their goods to create additional value {OPS|p. 3}, but services remain a small part of the business.</p>
+<p><strong>Production network.</strong> At the end of 2025, AstraZeneca employed 16,900 people at 31 Operations sites in 15 countries, excluding clinical supply sites {AR|p. 33}. Its principal tablet and capsule formulation and packing sites are in the UK, Sweden, China, Puerto Rico and the US, with local supply sites in Egypt, Japan and Russia and regional supply sites in Brazil, Indonesia and Mexico; its principal biologics manufacturing facilities are in the US, Ireland, Sweden, the UK and the Netherlands {AR|p. 33}. The location and capacity of these sites are strategic decisions, taken by top management, involving high investment and difficult to reverse {OPS|p. 7}. In 2025 the Group announced a $4.5 billion manufacturing facility in Virginia and a $2 billion expansion in Maryland, and stopped manufacturing at its tablet facility in Bangalore, India {AR|p. 33}.</p>
+<hr />
+<h2 id="main-elements-of-the-supply-chain">Main elements of the supply
+chain</h2>
+<p>The supply chain is the set of entities and processes involved in manufacturing, storing, transporting and delivering a product to the final customer, and supply chain management (SCM) manages the relationships upstream with suppliers and downstream with customers to deliver more value at a lower cost for the chain as a whole {OPS|pp. 4–5}. Logistics is the part of the chain that plans, implements and controls the flow and storage of goods and information from the point of origin to the point of consumption {OPS|p. 5}. Table 1 identifies the main elements of AstraZeneca’s supply chain.</p>
+<table>
+<caption>Table 1. Main elements of AstraZeneca’s supply chain. Source: authors’ elaboration based on the AR and {OPS|pp. 4–5}.</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Element</th>
+<th style="text-align: left;">At AstraZeneca</th>
+<th style="text-align: left;">Course concept</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Suppliers</strong></td>
+<td style="text-align: left;">Raw materials are sourced from external suppliers, and the “use and sourcing of raw materials” is a material sustainability topic {AR|pp. 206–207}. Purchased goods and services are the largest source of value-chain emissions (3,394,405 tCO<sub>2</sub>e in 2025) {AR|p. 213}. The AR does not name the main suppliers.</td>
+<td style="text-align: left;">Upstream relationships {OPS|p. 5}</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Supplier management</strong></td>
+<td style="text-align: left;">Supplier site audits using the Pharmaceutical Supply Chain Initiative (PSCI) {AR|p. 207}; dual sourcing and multiple suppliers as contingency plans {AR|p. 48}; a supply chain finance programme, managed by Taulia, with 310 suppliers enrolled {AR|pp. 33, 159}.</td>
+<td style="text-align: left;">Contracts and relationships between all members of the chain {OPS|p. 5}</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Production</strong></td>
+<td style="text-align: left;">31 Operations sites: drug substance, formulation and packing, with an Operations Quality function overseeing GMP and GDP compliance across manufacturing, testing and distribution {AR|pp. 31, 33}.</td>
+<td style="text-align: left;">Production operations within the chain {OPS|p. 6}</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Logistics and distribution</strong></td>
+<td style="text-align: left;">Medicines reach markets through wholly-owned local marketing companies, distributors and local representative offices {AR|p. 32}; key distribution routes are moving from air to sea {AR|p. 43}; more than 99% supply performance and 217 on-time launches in 2025 {AR|p. 4}.</td>
+<td style="text-align: left;">Transport and storage (logistics) {OPS|p. 5}</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Customers</strong></td>
+<td style="text-align: left;">Most Product Sales are recognised on delivery to wholesalers; two wholesalers each represented more than 10% of Product Sales ($8,218m and $5,957m) {AR|p. 148}. Medicines are marketed to primary and specialist care physicians, and payers and intermediaries influence patient access {AR|p. 32}.</td>
+<td style="text-align: left;">Downstream relationships {OPS|p. 5}</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Final customer</strong></td>
+<td style="text-align: left;">The patient, who receives the medicine after prescription and dispensing; in the EU, the pharmacy verifies each pack’s unique identifier before dispensing it {FMD|art. 25}.</td>
+<td style="text-align: left;">End of the chain {OPS|p. 4}</td>
+</tr>
+</tbody>
+</table>
+<p>The chain is long and spread across the world, as the course material says is the case in some organisations {OPS|p. 4}: suppliers deliver to a network of 31 sites in 15 countries {AR|p. 33}, and the medicines are then distributed to wholesalers, health systems and patients in many countries. Figure 1 shows the chain for the good analysed in the next section.</p>
+<figure>
+<img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgMzAwIiB3aWR0aD0iODAwIiBoZWlnaHQ9IjMwMCIgZm9udC1mYW1pbHk9IkhlbHZldGljYSwgQXJpYWwsIHNhbnMtc2VyaWYiPgo8cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjMwMCIgZmlsbD0iI2ZmZmZmZiIvPgo8ZGVmcz48bWFya2VyIGlkPSJhIiB2aWV3Qm94PSIwIDAgMTAgMTAiIHJlZlg9IjkiIHJlZlk9IjUiIG1hcmtlcldpZHRoPSI3IiBtYXJrZXJIZWlnaHQ9IjciIG9yaWVudD0iYXV0byI+PHBhdGggZD0iTTAsMCBMMTAsNSBMMCwxMCB6IiBmaWxsPSIjNTI1MTRlIi8+PC9tYXJrZXI+PC9kZWZzPgo8dGV4dCB4PSI0MDAiIHk9IjI4IiBmb250LXNpemU9IjE1IiBmaWxsPSIjMGIwYjBiIiBmb250LXdlaWdodD0iYm9sZCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+U3VwcGx5IGNoYWluIG9mIExva2VsbWEsIHVwc3RyZWFtIGFuZCBkb3duc3RyZWFtIG9mIENvcHBlbGw8L3RleHQ+CjxyZWN0IHg9IjE0IiB5PSI2MCIgd2lkdGg9IjExMiIgaGVpZ2h0PSIxMzAiIHJ4PSI2IiBmaWxsPSIjZjNmMmVlIiBzdHJva2U9IiNjM2MyYjciIHN0cm9rZS13aWR0aD0iMS41Ii8+Cjx0ZXh0IHg9IjcwLjAiIHk9Ijg0IiBmb250LXNpemU9IjEyLjUiIGZpbGw9IiMwYjBiMGIiIGZvbnQtd2VpZ2h0PSJib2xkIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5TdXBwbGllcnM8L3RleHQ+Cjx0ZXh0IHg9IjcwLjAiIHk9IjEwNiIgZm9udC1zaXplPSIxMSIgZmlsbD0iIzBiMGIwYiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+c3RhcnRpbmcgbWF0ZXJpYWxzPC90ZXh0Pgo8dGV4dCB4PSI3MC4wIiB5PSIxMjIiIGZvbnQtc2l6ZT0iMTEiIGZpbGw9IiMwYjBiMGIiIHRleHQtYW5jaG9yPSJtaWRkbGUiPmFuZCByZWFnZW50czs8L3RleHQ+Cjx0ZXh0IHg9IjcwLjAiIHk9IjEzOCIgZm9udC1zaXplPSIxMSIgZmlsbD0iIzBiMGIwYiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+c2FjaGV0IGxhbWluYXRlPC90ZXh0Pgo8dGV4dCB4PSI3MC4wIiB5PSIyMTAiIGZvbnQtc2l6ZT0iMTAiIGZpbGw9IiM1MjUxNGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkVNQSBwcC4gOeKAkzEyPC90ZXh0Pgo8bGluZSB4MT0iMTI4IiB5MT0iMTI1IiB4Mj0iMTQ1IiB5Mj0iMTI1IiBzdHJva2U9IiM1MjUxNGUiIHN0cm9rZS13aWR0aD0iMS41IiBtYXJrZXItZW5kPSJ1cmwoI2EpIi8+CjxyZWN0IHg9IjE0NyIgeT0iNjAiIHdpZHRoPSIxMTIiIGhlaWdodD0iMTMwIiByeD0iNiIgZmlsbD0iI2YzZjJlZSIgc3Ryb2tlPSIjYzNjMmI3IiBzdHJva2Utd2lkdGg9IjEuNSIvPgo8dGV4dCB4PSIyMDMuMCIgeT0iODQiIGZvbnQtc2l6ZT0iMTIuNSIgZmlsbD0iIzBiMGIwYiIgZm9udC13ZWlnaHQ9ImJvbGQiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkNvcHBlbGwsIFRleGFzPC90ZXh0Pgo8dGV4dCB4PSIyMDMuMCIgeT0iMTA2IiBmb250LXNpemU9IjExIiBmaWxsPSIjMGIwYjBiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5kcnVnIHN1YnN0YW5jZTwvdGV4dD4KPHRleHQgeD0iMjAzLjAiIHk9IjEyMiIgZm9udC1zaXplPSIxMSIgZmlsbD0iIzBiMGIwYiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+c3ludGhlc2lzLCB0ZXN0aW5nPC90ZXh0Pgo8dGV4dCB4PSIyMDMuMCIgeT0iMTM4IiBmb250LXNpemU9IjExIiBmaWxsPSIjMGIwYjBiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5hbmQgc2FjaGV0IGZpbGxpbmc8L3RleHQ+Cjx0ZXh0IHg9IjIwMy4wIiB5PSIyMTAiIGZvbnQtc2l6ZT0iMTAiIGZpbGw9IiM1MjUxNGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkNPUFBFTEwgwrcgRU1BIHAuIDE0PC90ZXh0Pgo8bGluZSB4MT0iMjYxIiB5MT0iMTI1IiB4Mj0iMjc4IiB5Mj0iMTI1IiBzdHJva2U9IiM1MjUxNGUiIHN0cm9rZS13aWR0aD0iMS41IiBtYXJrZXItZW5kPSJ1cmwoI2EpIi8+CjxyZWN0IHg9IjI4MCIgeT0iNjAiIHdpZHRoPSIxMTIiIGhlaWdodD0iMTMwIiByeD0iNiIgZmlsbD0iI2YzZjJlZSIgc3Ryb2tlPSIjYzNjMmI3IiBzdHJva2Utd2lkdGg9IjEuNSIvPgo8dGV4dCB4PSIzMzYuMCIgeT0iODQiIGZvbnQtc2l6ZT0iMTIuNSIgZmlsbD0iIzBiMGIwYiIgZm9udC13ZWlnaHQ9ImJvbGQiIHRleHQtYW5jaG9yPSJtaWRkbGUiPk1hcmtldHM8L3RleHQ+Cjx0ZXh0IHg9IjMzNi4wIiB5PSIxMDYiIGZvbnQtc2l6ZT0iMTEiIGZpbGw9IiMwYjBiMGIiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkFaIG1hcmtldGluZzwvdGV4dD4KPHRleHQgeD0iMzM2LjAiIHk9IjEyMiIgZm9udC1zaXplPSIxMSIgZmlsbD0iIzBiMGIwYiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Y29tcGFuaWVzIGFuZDwvdGV4dD4KPHRleHQgeD0iMzM2LjAiIHk9IjEzOCIgZm9udC1zaXplPSIxMSIgZmlsbD0iIzBiMGIwYiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+ZGlzdHJpYnV0b3JzOzwvdGV4dD4KPHRleHQgeD0iMzM2LjAiIHk9IjE1NCIgZm9udC1zaXplPSIxMSIgZmlsbD0iIzBiMGIwYiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+NTArIGNvdW50cmllczwvdGV4dD4KPHRleHQgeD0iMzM2LjAiIHk9IjIxMCIgZm9udC1zaXplPSIxMCIgZmlsbD0iIzUyNTE0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+QVIgcC4gMzIgwrcgQ09QUEVMTDwvdGV4dD4KPGxpbmUgeDE9IjM5NCIgeTE9IjEyNSIgeDI9IjQxMSIgeTI9IjEyNSIgc3Ryb2tlPSIjNTI1MTRlIiBzdHJva2Utd2lkdGg9IjEuNSIgbWFya2VyLWVuZD0idXJsKCNhKSIvPgo8cmVjdCB4PSI0MTMiIHk9IjYwIiB3aWR0aD0iMTEyIiBoZWlnaHQ9IjEzMCIgcng9IjYiIGZpbGw9IiNmM2YyZWUiIHN0cm9rZT0iI2MzYzJiNyIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KPHRleHQgeD0iNDY5LjAiIHk9Ijg0IiBmb250LXNpemU9IjEyLjUiIGZpbGw9IiMwYjBiMGIiIGZvbnQtd2VpZ2h0PSJib2xkIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5XaG9sZXNhbGVyczwvdGV4dD4KPHRleHQgeD0iNDY5LjAiIHk9IjEwNiIgZm9udC1zaXplPSIxMSIgZmlsbD0iIzBiMGIwYiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+bW9zdCBzYWxlcyBhcmU8L3RleHQ+Cjx0ZXh0IHg9IjQ2OS4wIiB5PSIxMjIiIGZvbnQtc2l6ZT0iMTEiIGZpbGw9IiMwYjBiMGIiIHRleHQtYW5jaG9yPSJtaWRkbGUiPnJlY29nbmlzZWQgb248L3RleHQ+Cjx0ZXh0IHg9IjQ2OS4wIiB5PSIxMzgiIGZvbnQtc2l6ZT0iMTEiIGZpbGw9IiMwYjBiMGIiIHRleHQtYW5jaG9yPSJtaWRkbGUiPmRlbGl2ZXJ5PC90ZXh0Pgo8dGV4dCB4PSI0NjkuMCIgeT0iMjEwIiBmb250LXNpemU9IjEwIiBmaWxsPSIjNTI1MTRlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5BUiBwLiAxNDg8L3RleHQ+CjxsaW5lIHgxPSI1MjciIHkxPSIxMjUiIHgyPSI1NDQiIHkyPSIxMjUiIHN0cm9rZT0iIzUyNTE0ZSIgc3Ryb2tlLXdpZHRoPSIxLjUiIG1hcmtlci1lbmQ9InVybCgjYSkiLz4KPHJlY3QgeD0iNTQ2IiB5PSI2MCIgd2lkdGg9IjExMiIgaGVpZ2h0PSIxMzAiIHJ4PSI2IiBmaWxsPSIjZjNmMmVlIiBzdHJva2U9IiNjM2MyYjciIHN0cm9rZS13aWR0aD0iMS41Ii8+Cjx0ZXh0IHg9IjYwMi4wIiB5PSI4NCIgZm9udC1zaXplPSIxMi41IiBmaWxsPSIjMGIwYjBiIiBmb250LXdlaWdodD0iYm9sZCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+UGhhcm1hY2llczwvdGV4dD4KPHRleHQgeD0iNjAyLjAiIHk9IjEwNiIgZm9udC1zaXplPSIxMSIgZmlsbD0iIzBiMGIwYiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+dmVyaWZ5IHRoZSBwYWNrPC90ZXh0Pgo8dGV4dCB4PSI2MDIuMCIgeT0iMTIyIiBmb250LXNpemU9IjExIiBmaWxsPSIjMGIwYjBiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5jb2RlIGFuZDwvdGV4dD4KPHRleHQgeD0iNjAyLjAiIHk9IjEzOCIgZm9udC1zaXplPSIxMSIgZmlsbD0iIzBiMGIwYiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+ZGlzcGVuc2U8L3RleHQ+Cjx0ZXh0IHg9IjYwMi4wIiB5PSIyMTAiIGZvbnQtc2l6ZT0iMTAiIGZpbGw9IiM1MjUxNGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkZNRCBhcnQuIDI1PC90ZXh0Pgo8bGluZSB4MT0iNjYwIiB5MT0iMTI1IiB4Mj0iNjc3IiB5Mj0iMTI1IiBzdHJva2U9IiM1MjUxNGUiIHN0cm9rZS13aWR0aD0iMS41IiBtYXJrZXItZW5kPSJ1cmwoI2EpIi8+CjxyZWN0IHg9IjY3OSIgeT0iNjAiIHdpZHRoPSIxMTIiIGhlaWdodD0iMTMwIiByeD0iNiIgZmlsbD0iI2ZmZjRlZSIgc3Ryb2tlPSIjZWI2ODM0IiBzdHJva2Utd2lkdGg9IjEuNSIvPgo8dGV4dCB4PSI3MzUuMCIgeT0iODQiIGZvbnQtc2l6ZT0iMTIuNSIgZmlsbD0iIzBiMGIwYiIgZm9udC13ZWlnaHQ9ImJvbGQiIHRleHQtYW5jaG9yPSJtaWRkbGUiPlBhdGllbnQ8L3RleHQ+Cjx0ZXh0IHg9IjczNS4wIiB5PSIxMDYiIGZvbnQtc2l6ZT0iMTEiIGZpbGw9IiMwYjBiMGIiIHRleHQtYW5jaG9yPSJtaWRkbGUiPndpdGggaHlwZXJrYWxhZW1pYTwvdGV4dD4KPHRleHQgeD0iNzM1LjAiIHk9IjEyMiIgZm9udC1zaXplPSIxMSIgZmlsbD0iIzBiMGIwYiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+KGZpbmFsIGN1c3RvbWVyKTwvdGV4dD4KPHRleHQgeD0iNzM1LjAiIHk9IjIxMCIgZm9udC1zaXplPSIxMCIgZmlsbD0iIzUyNTE0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+UEhBUk1BVEVDSDwvdGV4dD4KPHBhdGggZD0iTTE0LDIyNiBMMTQsMjMyIEwxMjYsMjMyIEwxMjYsMjI2IiBmaWxsPSJub25lIiBzdHJva2U9IiMyNTZhYmYiIHN0cm9rZS13aWR0aD0iMS41Ii8+PHRleHQgeD0iNzAuMCIgeT0iMjQ4IiBmb250LXNpemU9IjExLjUiIGZpbGw9IiMyNTZhYmYiIGZvbnQtd2VpZ2h0PSJib2xkIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5VcHN0cmVhbTwvdGV4dD4KPHBhdGggZD0iTTI4MCwyMjYgTDI4MCwyMzIgTDc5MSwyMzIgTDc5MSwyMjYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzI1NmFiZiIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48dGV4dCB4PSI1MzUuNSIgeT0iMjQ4IiBmb250LXNpemU9IjExLjUiIGZpbGw9IiMyNTZhYmYiIGZvbnQtd2VpZ2h0PSJib2xkIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5Eb3duc3RyZWFtPC90ZXh0Pgo8dGV4dCB4PSIyMDMuMCIgeT0iMjQ4IiBmb250LXNpemU9IjExLjUiIGZpbGw9IiNlYjY4MzQiIGZvbnQtd2VpZ2h0PSJib2xkIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5Qcm9kdWN0aW9uPC90ZXh0Pgo8dGV4dCB4PSI0MDAiIHk9IjI4NiIgZm9udC1zaXplPSIxMC41IiBmaWxsPSIjNTI1MTRlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5BcnJvd3MgPSBmbG93IG9mIG1hdGVyaWFscy4gQXN0cmFaZW5lY2EgZG9lcyBub3QgbmFtZSB0aGUgc3VwcGxpZXJzIG9mIExva2VsbWEgb3IgdGhlIHdob2xlc2FsZXJzLjwvdGV4dD4KPC9zdmc+" alt="Figure 1. Supply chain of Lokelma, from suppliers to the final customer. Source: authors’ elaboration based on {COPPELL}, {EMA|pp. 9–14}, {AR|pp. 32, 148}, {FMD|art. 25} and {PHARMATECH}." />
+<figcaption aria-hidden="true">Figure 1. Supply chain of Lokelma, from suppliers to the final customer. Source: authors’ elaboration based on {COPPELL}, {EMA|pp. 9–14}, {AR|pp. 32, 148}, {FMD|art. 25} and {PHARMATECH}.</figcaption>
+</figure>
+<hr />
+<h2 id="production-system-of-a-good-lokelma">Production system of a
+good: Lokelma</h2>
+<p><strong>The product.</strong> Lokelma (sodium zirconium cyclosilicate) is a powder for oral suspension that lowers potassium levels in the blood, sold in 5 g and 10 g sachets {EMA|p. 12}, {PHARMATECH}. It contains no excipients: each sachet holds only the active substance, in a PET/LDPE/LLDPE/aluminium laminate {EMA|pp. 9, 12}. It was approved in the EU and the US in 2018 {EMA}, {PHARMATECH}, is approved in 67 markets {AR|p. 18}, and its sales grew 32% to $542m in 2024 {PHARMATECH}.</p>
+<p><strong>The facility.</strong> Lokelma is made in Coppell, Texas, the product’s sole global manufacturing facility, which supplies more than 50 countries and employs more than 250 people {COPPELL}. The drug substance is made there by hydrothermal synthesis {EMA|pp. 10, 14}. The finished product is made by filling and sealing sachets with the neat active substance, which the regulator considered a standard manufacturing process, validated on at least three consecutive commercial-scale batches {EMA|p. 12}. In October 2025, AstraZeneca opened a $445 million expansion of the site, with a new 9,000 square-foot building housing two new manufacturing lines and enhanced laboratory testing, warehousing and utilities, which doubles Lokelma production {COPPELL}, {AR|p. 4}.</p>
+<p><strong>Relation with the market: make to stock.</strong> In make-to-stock production, a product is made without being destined for a particular customer, which allows better production planning and quick availability to customers {OPS|p. 11}. Lokelma fits this description. A single site supplies more than 50 countries {COPPELL}, so packs must already be in each market when a doctor prescribes the medicine. The product keeps for 36 months without special storage conditions {EMA|p. 13}, which makes holding stock feasible. AstraZeneca holds $1,923m of finished goods {AR|p. 156}, uses the “close monitoring and maintenance of stock levels” as a contingency against supply difficulties {AR|p. 48}, and recognises most Product Sales on delivery to wholesalers, not on a patient’s order {AR|p. 148}. The customer order decoupling point {OPS|p. 11} is therefore at the finished-goods stock held in the markets.</p>
+<p><strong>Volume and variety: batch production.</strong> In batch production, a set of similar goods (a batch) is produced in a series of stages for each batch {OPS|p. 10}. Lokelma is produced and validated in commercial-scale batches {EMA|p. 12}. Variety is very low (one active substance, no excipients, two strengths) and volume is high and growing, with capacity doubled in 2025 {COPPELL}, {EMA|p. 12}. This places Lokelma at the high-volume, low-variety end of batch production, close to series production, which the course material describes as a small variety of products made in large quantities through repetitive, standardised processes {OPS|p. 10}.</p>
+<p><strong>Production system: by product.</strong> A product (or line) layout arranges the equipment in the sequence of operations of one product or of similar products, and suits high volumes of the same product {OPS|p. 13}. Coppell is dedicated to one product: the operations follow a fixed sequence (drug substance synthesis, testing, filling and sealing, packing), and the 2025 expansion added two manufacturing lines rather than general-purpose sections {COPPELL}, {EMA|p. 12}. This is a production system by product, which the course material relates to high-volume, low-variety production {OPS|p. 15}.</p>
+<figure>
+<img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgMzgwIiB3aWR0aD0iODAwIiBoZWlnaHQ9IjM4MCIgZm9udC1mYW1pbHk9IkhlbHZldGljYSwgQXJpYWwsIHNhbnMtc2VyaWYiPgo8cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjM4MCIgZmlsbD0iI2ZmZmZmZiIvPgo8dGV4dCB4PSI0MDAiIHk9IjI4IiBmb250LXNpemU9IjE1IiBmaWxsPSIjMGIwYjBiIiBmb250LXdlaWdodD0iYm9sZCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+TG9rZWxtYTogcHJvZHVjdGlvbiBzeXN0ZW0gY2xhc3NpZmllZCB3aXRoIHRoZSBjb3Vyc2UgbWF0ZXJpYWwgKHBwLiA54oCTMTUpPC90ZXh0Pgo8cmVjdCB4PSIyMCIgeT0iNDgiIHdpZHRoPSIyNDAiIGhlaWdodD0iMjkyIiByeD0iOCIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjMjU2YWJmIiBzdHJva2Utd2lkdGg9IjEuNSIvPgo8cmVjdCB4PSIyMCIgeT0iNDgiIHdpZHRoPSIyNDAiIGhlaWdodD0iMzQiIHJ4PSI4IiBmaWxsPSIjMjU2YWJmIi8+Cjx0ZXh0IHg9IjE0MCIgeT0iNzAiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9IiNmZmZmZmYiIGZvbnQtd2VpZ2h0PSJib2xkIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5SZWxhdGlvbiB3aXRoIHRoZSBtYXJrZXQ8L3RleHQ+CjxyZWN0IHg9IjMyIiB5PSI5NCIgd2lkdGg9IjIxNiIgaGVpZ2h0PSIzNCIgcng9IjUiIGZpbGw9IiNmM2YyZWUiIHN0cm9rZT0iI2MzYzJiNyIvPgo8dGV4dCB4PSIxNDAiIHk9IjExNiIgZm9udC1zaXplPSIxNCIgZmlsbD0iIzBiMGIwYiIgZm9udC13ZWlnaHQ9ImJvbGQiIHRleHQtYW5jaG9yPSJtaWRkbGUiPk1ha2UgdG8gc3RvY2s8L3RleHQ+Cjx0ZXh0IHg9IjM2IiB5PSIxNjgiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiMwYjBiMGIiPuKAoiBPbmUgc2l0ZSBzdXBwbGllczwvdGV4dD4KPHRleHQgeD0iNDgiIHk9IjE4NCIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzBiMGIwYiI+bW9yZSB0aGFuIDUwIGNvdW50cmllczwvdGV4dD4KPHRleHQgeD0iNDgiIHk9IjIwMCIgZm9udC1zaXplPSIxMCIgZmlsbD0iIzUyNTE0ZSI+Q09QUEVMTDwvdGV4dD4KPHRleHQgeD0iMzYiIHk9IjIzMCIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzBiMGIwYiI+4oCiIDM2LW1vbnRoIHNoZWxmIGxpZmUsPC90ZXh0Pgo8dGV4dCB4PSI0OCIgeT0iMjQ2IiBmb250LXNpemU9IjEyIiBmaWxsPSIjMGIwYjBiIj5ubyBzcGVjaWFsIHN0b3JhZ2U8L3RleHQ+Cjx0ZXh0IHg9IjQ4IiB5PSIyNjIiIGZvbnQtc2l6ZT0iMTAiIGZpbGw9IiM1MjUxNGUiPkVNQSBwLiAxMzwvdGV4dD4KPHRleHQgeD0iMzYiIHk9IjI5MiIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzBiMGIwYiI+4oCiIFNhbGVzIHJlY29nbmlzZWQgb248L3RleHQ+Cjx0ZXh0IHg9IjQ4IiB5PSIzMDgiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiMwYjBiMGIiPmRlbGl2ZXJ5IHRvIHdob2xlc2FsZXJzPC90ZXh0Pgo8dGV4dCB4PSI0OCIgeT0iMzI0IiBmb250LXNpemU9IjEwIiBmaWxsPSIjNTI1MTRlIj5BUiBwLiAxNDg8L3RleHQ+CjxyZWN0IHg9IjI4MCIgeT0iNDgiIHdpZHRoPSIyNDAiIGhlaWdodD0iMjkyIiByeD0iOCIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjZWI2ODM0IiBzdHJva2Utd2lkdGg9IjEuNSIvPgo8cmVjdCB4PSIyODAiIHk9IjQ4IiB3aWR0aD0iMjQwIiBoZWlnaHQ9IjM0IiByeD0iOCIgZmlsbD0iI2ViNjgzNCIvPgo8dGV4dCB4PSI0MDAiIHk9IjcwIiBmb250LXNpemU9IjEzIiBmaWxsPSIjZmZmZmZmIiBmb250LXdlaWdodD0iYm9sZCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Vm9sdW1lIGFuZCB2YXJpZXR5PC90ZXh0Pgo8cmVjdCB4PSIyOTIiIHk9Ijk0IiB3aWR0aD0iMjE2IiBoZWlnaHQ9IjQ4IiByeD0iNSIgZmlsbD0iI2YzZjJlZSIgc3Ryb2tlPSIjYzNjMmI3Ii8+Cjx0ZXh0IHg9IjQwMCIgeT0iMTE2IiBmb250LXNpemU9IjE0IiBmaWxsPSIjMGIwYjBiIiBmb250LXdlaWdodD0iYm9sZCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+QmF0Y2ggcHJvZHVjdGlvbjwvdGV4dD4KPHRleHQgeD0iNDAwIiB5PSIxMzQiIGZvbnQtc2l6ZT0iMTEiIGZpbGw9IiM1MjUxNGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPmhpZ2ggdm9sdW1lLCBsb3cgdmFyaWV0eTwvdGV4dD4KPHRleHQgeD0iMjk2IiB5PSIxNjgiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiMwYjBiMGIiPuKAoiBDb21tZXJjaWFsLXNjYWxlIGJhdGNoZXM8L3RleHQ+Cjx0ZXh0IHg9IjMwOCIgeT0iMTg0IiBmb250LXNpemU9IjEwIiBmaWxsPSIjNTI1MTRlIj5FTUEgcC4gMTI8L3RleHQ+Cjx0ZXh0IHg9IjI5NiIgeT0iMjE0IiBmb250LXNpemU9IjEyIiBmaWxsPSIjMGIwYjBiIj7igKIgT25lIHN1YnN0YW5jZSwgbm88L3RleHQ+Cjx0ZXh0IHg9IjMwOCIgeT0iMjMwIiBmb250LXNpemU9IjEyIiBmaWxsPSIjMGIwYjBiIj5leGNpcGllbnRzLCB0d28gc3RyZW5ndGhzPC90ZXh0Pgo8dGV4dCB4PSIzMDgiIHk9IjI0NiIgZm9udC1zaXplPSIxMCIgZmlsbD0iIzUyNTE0ZSI+RU1BIHBwLiA5LCAxMjwvdGV4dD4KPHRleHQgeD0iMjk2IiB5PSIyNzYiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiMwYjBiMGIiPuKAoiBDYXBhY2l0eSBkb3VibGVkPC90ZXh0Pgo8dGV4dCB4PSIzMDgiIHk9IjI5MiIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzBiMGIwYiI+aW4gMjAyNTwvdGV4dD4KPHRleHQgeD0iMzA4IiB5PSIzMDgiIGZvbnQtc2l6ZT0iMTAiIGZpbGw9IiM1MjUxNGUiPkNPUFBFTEw8L3RleHQ+CjxyZWN0IHg9IjU0MCIgeT0iNDgiIHdpZHRoPSIyNDAiIGhlaWdodD0iMjkyIiByeD0iOCIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjNTI1MTRlIiBzdHJva2Utd2lkdGg9IjEuNSIvPgo8cmVjdCB4PSI1NDAiIHk9IjQ4IiB3aWR0aD0iMjQwIiBoZWlnaHQ9IjM0IiByeD0iOCIgZmlsbD0iIzUyNTE0ZSIvPgo8dGV4dCB4PSI2NjAiIHk9IjcwIiBmb250LXNpemU9IjEzIiBmaWxsPSIjZmZmZmZmIiBmb250LXdlaWdodD0iYm9sZCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+UHJvZHVjdGlvbiBzeXN0ZW08L3RleHQ+CjxyZWN0IHg9IjU1MiIgeT0iOTQiIHdpZHRoPSIyMTYiIGhlaWdodD0iMzQiIHJ4PSI1IiBmaWxsPSIjZjNmMmVlIiBzdHJva2U9IiNjM2MyYjciLz4KPHRleHQgeD0iNjYwIiB5PSIxMTYiIGZvbnQtc2l6ZT0iMTQiIGZpbGw9IiMwYjBiMGIiIGZvbnQtd2VpZ2h0PSJib2xkIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5CeSBwcm9kdWN0IChsaW5lKTwvdGV4dD4KPHRleHQgeD0iNTU2IiB5PSIxNjgiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiMwYjBiMGIiPuKAoiBTaXRlIGRlZGljYXRlZCB0byBhPC90ZXh0Pgo8dGV4dCB4PSI1NjgiIHk9IjE4NCIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzBiMGIwYiI+c2luZ2xlIHByb2R1Y3Q8L3RleHQ+Cjx0ZXh0IHg9IjU2OCIgeT0iMjAwIiBmb250LXNpemU9IjEwIiBmaWxsPSIjNTI1MTRlIj5DT1BQRUxMPC90ZXh0Pgo8dGV4dCB4PSI1NTYiIHk9IjIzMCIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzBiMGIwYiI+4oCiIEZpeGVkIHNlcXVlbmNlOiBzeW50aGVzaXMsPC90ZXh0Pgo8dGV4dCB4PSI1NjgiIHk9IjI0NiIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzBiMGIwYiI+dGVzdGluZywgZmlsbGluZzwvdGV4dD4KPHRleHQgeD0iNTY4IiB5PSIyNjIiIGZvbnQtc2l6ZT0iMTAiIGZpbGw9IiM1MjUxNGUiPkVNQSBwcC4gMTDigJMxMjwvdGV4dD4KPHRleHQgeD0iNTU2IiB5PSIyOTIiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiMwYjBiMGIiPuKAoiBUd28gbmV3IG1hbnVmYWN0dXJpbmc8L3RleHQ+Cjx0ZXh0IHg9IjU2OCIgeT0iMzA4IiBmb250LXNpemU9IjEyIiBmaWxsPSIjMGIwYjBiIj5saW5lczwvdGV4dD4KPHRleHQgeD0iNTY4IiB5PSIzMjQiIGZvbnQtc2l6ZT0iMTAiIGZpbGw9IiM1MjUxNGUiPkNPUFBFTEw8L3RleHQ+Cjx0ZXh0IHg9IjQwMCIgeT0iMzY2IiBmb250LXNpemU9IjEwLjUiIGZpbGw9IiM1MjUxNGUiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkF1dGhvcnPigJkgY2xhc3NpZmljYXRpb246IHRoZSBzb3VyY2VzIGRvIG5vdCBzdGF0ZSBpdCBkaXJlY3RseSAoc2VlIFNvdXJjZSBsaW1pdHMpLjwvdGV4dD4KPC9zdmc+" alt="Figure 2. Classification of the production system of Lokelma. Source: authors’ elaboration based on {OPS|pp. 9–15}, {COPPELL}, {EMA|pp. 9–14} and {AR|p. 148}." />
+<figcaption aria-hidden="true">Figure 2. Classification of the production system of Lokelma. Source: authors’ elaboration based on {OPS|pp. 9–15}, {COPPELL}, {EMA|pp. 9–14} and {AR|p. 148}.</figcaption>
+</figure>
+<blockquote>
+<p><strong>Source limits.</strong> The AR and the press release do not
+describe the plant’s layout or state that Lokelma is made to stock, so
+these two classifications are the authors’ reading of the evidence. The
+single-site model also concentrates risk: the AR lists supply chain
+difficulties among its principal risks and names dual sourcing and stock
+levels among its contingency plans {AR|p. 48}, but all of Lokelma’s drug
+substance comes from one site, and the 2025 expansion adds capacity on the
+same site {COPPELL}. In 2018, two manufacturers were involved in the
+finished product process {EMA|p. 12}, and public sources do not say
+whether this is still the case.</p>
+</blockquote>
+<hr />
+<h2 id="industry-4.0-in-production-and-the-supply-chain">Industry 4.0 in
+production and the supply chain</h2>
+<p>The course material describes how technology supports supply chain relationships, from supplier websites and Electronic Data Interchange (EDI) to blockchain, and how technologies such as the Internet of Things (IoT), artificial intelligence (AI) and big data have created a new industrial revolution, Industry 4.0 {OPS|pp. 23–25}. It also notes that data on operations can be collected automatically with barcodes, QR codes or RFID {OPS|p. 22}. Table 2 gives examples of these technologies at AstraZeneca.</p>
+<table>
+<caption>Table 2. Examples of Industry 4.0 technologies in AstraZeneca’s production operations and SCM. Source: authors’ elaboration based on the sources cited and {OPS|pp. 22–26}.</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Technology</th>
+<th style="text-align: left;">Example at AstraZeneca</th>
+<th style="text-align: left;">Area</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>AI and big data</strong></td>
+<td style="text-align: left;">Operations is “scaling AI to build an intelligent, autonomous, sustainable supply network” and engineering a self-healing supply chain with predictive sensing and autonomous planning {AR|p. 36}.</td>
+<td style="text-align: left;">SCM</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>AI in smart factories</strong></td>
+<td style="text-align: left;">Södertälje (Sweden): more than 50 Fourth Industrial Revolution (4IR) solutions, including machine learning and optimisation algorithms; labour productivity +56% and development lead time −67%. Wuxi (China): 34 4IR use cases, including AI; output +55%, manufacturing lead time −44% and non-perfect batches −80%. Both joined the World Economic Forum’s Global Lighthouse Network in 2024 {WEF}.</td>
+<td style="text-align: left;">Production</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Automation</strong></td>
+<td style="text-align: left;">The Digital Changeover solution is deployed across 17 sites and over 95% of eligible packing lines {AR|p. 36}.</td>
+<td style="text-align: left;">Production</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>IoT, digital twins and connected factories</strong></td>
+<td style="text-align: left;">The APICOM drug substance facility in Dublin was designed under ISA95 principles as a connected factory, with a Unified Namespace as its IoT core and digital twins alongside process analytical technology {APICOM}.</td>
+<td style="text-align: left;">Production</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Continuous manufacturing</strong></td>
+<td style="text-align: left;">Expansion of continuous manufacturing in Mount Vernon, Indiana {US50BN}.</td>
+<td style="text-align: left;">Production</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>AI, automation and data analytics in new plants</strong></td>
+<td style="text-align: left;">The new Virginia drug substance facility {US50BN} and the Frederick and Gaithersburg facilities in Maryland {MARYLAND}.</td>
+<td style="text-align: left;">Production</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>ERP</strong></td>
+<td style="text-align: left;">Upgrade of the Group ERP to SAP S/4HANA (Project Axial) {AR|p. 101}, the latest stage of the MRP → MRP II → ERP evolution {OPS|p. 9}.</td>
+<td style="text-align: left;">Both</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Supplier platform</strong></td>
+<td style="text-align: left;">Through Taulia, suppliers view invoices and payment dates and can request early payment {AR|p. 33}; 310 suppliers are enrolled in the supply chain finance programme {AR|p. 159}. This is similar to the supplier website in the course material’s Intel example {OPS|pp. 23–24}.</td>
+<td style="text-align: left;">SCM</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Coded identification</strong></td>
+<td style="text-align: left;">EU rules require a unique identifier in a 2D Data Matrix on each pack, verified along the chain and at dispensing {FMD|arts. 5, 25}.</td>
+<td style="text-align: left;">SCM</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Blockchain</strong></td>
+<td style="text-align: left;">No use in operations is reported in the AR.</td>
+<td style="text-align: left;">—</td>
+</tr>
+</tbody>
+</table>
+<p>AstraZeneca uses Industry 4.0 technologies in both production and the supply chain. In production, AI, automation, digital twins and continuous manufacturing aim to raise productivity and shorten lead times, and the two Lighthouse sites quantify the gains {WEF}. In the supply chain, AI is applied to planning and to sensing disruptions {AR|p. 36}, and digital platforms connect the Group with its suppliers {AR|p. 33}. For Lokelma specifically, the press release on the Coppell expansion does not mention digital technologies {COPPELL}, so the evidence for Industry 4.0 is at network level.</p>
+<p><strong>Implications.</strong> The course material notes that production supported by new technologies is replacing relocation to countries with lower labour costs, bringing production closer to customers {OPS|p. 25}. AstraZeneca’s recent decisions are consistent with this: the new plants in Virginia and Maryland are planned with AI, automation and data analytics {US50BN}, {MARYLAND}, the Group notes that governments are increasingly focused on strategic autonomy {AR|p. 32}, and in 2025 it stopped manufacturing in Bangalore {AR|p. 33}. The AR does not give a single reason for these decisions, so the link is an interpretation.</p>
+<blockquote>
+<p><strong>Source limits.</strong> The AR does not name the main suppliers
+or the wholesalers, does not describe any use of EDI, blockchain or RFID,
+and gives no stock indicators by product. The evidence specific to Lokelma
+comes from the EMA assessment report (2018) and the 2025 press release.</p>
+</blockquote>
+<hr />
+<h2 id="notes-for-consolidation-not-part-of-the-text">Notes for
+consolidation (not part of the text)</h2>
+<ul>
+<li><strong>Keys to add to <code>refs.bib</code>:</strong>
+<code>OPS</code> = course notes <em>Gestão de operações de produção e SCM: bens e serviços</em> (ISEP, 2025);
+<code>COPPELL</code> = AstraZeneca, “AstraZeneca unveils expanded manufacturing facility in Texas”, Business Wire, 14 Oct 2025;
+<code>EMA</code> = EMA, “Lokelma: Assessment report”, EMA/93250/2018, 25 Jan 2018;
+<code>RESULTS</code> = AstraZeneca, “AstraZeneca results: FY and Q4 2025”, 10 Feb 2026;
+<code>WEF</code> = World Economic Forum, Global Lighthouse Network press release, 8 Oct 2024;
+<code>APICOM</code> = Pharmaceutical Online, “AstraZeneca’s digitally connected strategy for API manufacturing” (a conversation with S. Capewell), 3 Dec 2024;
+<code>US50BN</code> = AstraZeneca, “AstraZeneca plans to invest $50 billion in America for medicines manufacturing and R&amp;D”, Business Wire, 21 Jul 2025;
+<code>MARYLAND</code> = AstraZeneca, “AstraZeneca plans $2 billion manufacturing investment in Maryland…”, 24 Nov 2025;
+<code>EVINOVA</code> = AstraZeneca, “AstraZeneca launches Evinova, a health-tech business…”, 20 Nov 2023;
+<code>FMD</code> = Commission Delegated Regulation (EU) 2016/161, OJ L 32, 9 Feb 2016;
+<code>PHARMATECH</code> = R. Barrie, “AstraZeneca doubles Lokelma output with $445m Texas plant expansion”, Pharmaceutical Technology, 16 Oct 2025.
+The URLs are in the PDF/LaTeX version (refs. [49]–[59]).</li>
+<li><strong>AR pages to confirm:</strong> pp. 18, 148, 156, 159, 206–207
+and 213 were taken from the HTML version of the Form 20-F on the SEC
+website. Check them in the AR PDF before submitting.</li>
+<li><strong>Duarte (management control and IS):</strong> SAP S/4HANA
+(Axial) and Taulia already appear in the information systems section;
+here they are only Industry 4.0 examples. Avoid repeating the explanation.</li>
+<li><strong>Sérgio (KPIs):</strong> the more than 99% supply performance
+and the 217 on-time launches {AR|p. 4} are already in the KPIs. Align the
+numbers.</li>
+</ul>
+</body>
+</html>
