@@ -91,6 +91,11 @@
 \newcommand{\boxlabel}[2]{{\sffamily\footnotesize\bfseries\color{#1}\MakeUppercase{#2}}\par\vspace{3pt}}
 \newenvironment{analysis}{\begin{analysisbox}\boxlabel{azteal}{Analysis}}{\end{analysisbox}}
 \newenvironment{sourceslimit}{\begin{limitbox}\boxlabel{azwarn}{What the sources do not show}}{\end{limitbox}}
+% secao ainda por escrever: caixa tracejada com o nome do responsavel
+\newmdenv[linecolor=cbad,linewidth=0.8pt,roundcorner=3pt,
+  innerleftmargin=10pt,innerrightmargin=8pt,innertopmargin=7pt,innerbottommargin=7pt,
+  backgroundcolor=cbad!4,skipabove=10pt,skipbelow=10pt,nobreak=true]{pendingbox}
+\newenvironment{pending}[1]{\begin{pendingbox}\boxlabel{cbad}{To be completed \textperiodcentered\ #1}}{\end{pendingbox}}
 
 % ---- organograma ------------------------------------------------------
 \forestset{
@@ -185,7 +190,7 @@
 
 \vspace{34pt}
 \noindent{\color{azline}\rule{\linewidth}{0.6pt}}\\[6pt]
-{\sffamily\footnotesize\color{azmuted}\textbf{Date:} 17 October 2026}
+{\sffamily\footnotesize\color{azmuted}\textbf{Date:} 11 November 2026}
 \end{titlepage}
 
 \cleardoublepage
@@ -201,6 +206,8 @@
 \input{secoes/01-introducao}
 \input{secoes/02-organizacao}
 \input{secoes/03-planeamento}
+\input{secoes/04-controlo}
+\input{secoes/05-direcao}
 
 \phantomsection
 \addcontentsline{toc}{chapter}{References}
